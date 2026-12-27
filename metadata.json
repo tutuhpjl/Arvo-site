@@ -1,0 +1,6 @@
+{
+  "name": "ARVO — Ideias que funcionam sozinhas",
+  "description": "Sites e automações que transformam trabalho manual em tecnologia. Todo problema repetitivo pode virar uma solução inteligente.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

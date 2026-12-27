@@ -1,0 +1,197 @@
+@import "tailwindcss";
+
+@layer base {
+  :root {
+    color-scheme: dark;
+    font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  }
+
+  html,
+  body {
+    background-color: #050505;
+    color: #ffffff;
+    overflow-x: clip;
+    max-width: 100%;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  h1,
+  h2,
+  h3 {
+    text-wrap: balance;
+  }
+}
+
+/* Fine architectural grid background */
+.arvo-grid-bg {
+  background-image:
+    linear-gradient(to right, rgba(255, 255, 255, 0.032) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(255, 255, 255, 0.032) 1px, transparent 1px);
+  background-size: 64px 64px;
+}
+
+/* Subtle film grain noise overlay */
+.arvo-noise {
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.035'/%3E%3C/svg%3E");
+}
+
+/* Metallic silver-to-white headline gradient */
+.text-chrome {
+  background: linear-gradient(180deg, #ffffff 0%, #e4e4e7 54%, #7c7c86 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+/* Bento surfaces with specular top-edge reflection */
+.bento-surface {
+  background-color: #0e0e0f;
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  box-shadow: inset 0 1px 0 0 rgba(255, 255, 255, 0.11);
+}
+
+.bento-surface-elevated {
+  background-color: #161618;
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  box-shadow: inset 0 1px 0 0 rgba(255, 255, 255, 0.16);
+}
+
+/* Vertical subtle stripes inside preview cards (matching reference aesthetic) */
+.arvo-card-stripes {
+  background-image: repeating-linear-gradient(
+    90deg,
+    rgba(255, 255, 255, 0.025) 0px,
+    rgba(255, 255, 255, 0.025) 12px,
+    transparent 12px,
+    transparent 24px
+  );
+}
+
+/* 3D rotating chrome stars */
+.arvo-star-stage {
+  perspective: 900px;
+}
+
+@keyframes star-spin-3d {
+  0% {
+    transform: translate3d(0, 0, 0) rotateY(0deg) rotateX(10deg) rotateZ(0deg);
+  }
+  50% {
+    transform: translate3d(0, -10px, 0) rotateY(180deg) rotateX(-10deg) rotateZ(6deg);
+  }
+  100% {
+    transform: translate3d(0, 0, 0) rotateY(360deg) rotateX(10deg) rotateZ(0deg);
+  }
+}
+
+@keyframes star-spin-3d-reverse {
+  0% {
+    transform: translate3d(0, 0, 0) rotateY(360deg) rotateX(-8deg) rotateZ(0deg);
+  }
+  50% {
+    transform: translate3d(0, 9px, 0) rotateY(180deg) rotateX(8deg) rotateZ(-6deg);
+  }
+  100% {
+    transform: translate3d(0, 0, 0) rotateY(0deg) rotateX(-8deg) rotateZ(0deg);
+  }
+}
+
+@keyframes star-float-mobile {
+  0%,
+  100% {
+    transform: translate3d(0, 0, 0);
+  }
+  50% {
+    transform: translate3d(0, -6px, 0);
+  }
+}
+
+/* Light beam travelling along SVG paths */
+@keyframes light-beam-flow {
+  0% {
+    stroke-dashoffset: 240;
+    opacity: 0.15;
+  }
+  30% {
+    opacity: 1;
+  }
+  70% {
+    opacity: 1;
+  }
+  100% {
+    stroke-dashoffset: -240;
+    opacity: 0.15;
+  }
+}
+
+/* Rotating luminous chrome border for featured plan card */
+@keyframes luminous-border-spin {
+  0% {
+    transform: rotate(0deg);
+  }
+  100% {
+    transform: rotate(360deg);
+  }
+}
+
+.animate-star-3d {
+  will-change: transform;
+  animation: star-float-mobile 6s ease-in-out infinite;
+}
+
+.animate-star-3d-reverse {
+  will-change: transform;
+  animation: star-float-mobile 7.5s ease-in-out infinite reverse;
+}
+
+@media (min-width: 768px) {
+  .animate-star-3d {
+    transform-style: preserve-3d;
+    animation: star-spin-3d 12s linear infinite;
+  }
+
+  .animate-star-3d-reverse {
+    transform-style: preserve-3d;
+    animation: star-spin-3d-reverse 15s linear infinite;
+  }
+}
+
+.animate-light-beam {
+  stroke-dasharray: 56 184;
+  animation: light-beam-flow 3.2s linear infinite;
+}
+
+.animate-luminous-border {
+  will-change: transform;
+  animation: luminous-border-spin 6.5s linear infinite;
+}
+
+/* Hide scrollbars cleanly for mobile plan carousel */
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+
+/* Strictly respect prefers-reduced-motion */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.001ms !important;
+    scroll-behavior: auto !important;
+  }
+
+  .animate-star-3d,
+  .animate-star-3d-reverse,
+  .animate-light-beam,
+  .animate-luminous-border {
+    will-change: auto !important;
+    animation: none !important;
+  }
+}
